@@ -468,6 +468,9 @@ const RB_MAIL = `mailto:${CONTACT}?subject=RowlandBench`;
 // the installer is an asset of a release of the site's own repository
 const RB_VERSION = '0.2.4';
 const RB_SETUP = 'https://github.com/crystal-bond/crystal-bond.github.io/releases/download/v0.2.4/RowlandBench-0.2.4-setup.exe';
+const RB_SETUP_MB = '404';
+const RB_DMG_MB = '394';
+const RB_DMG = 'https://github.com/crystal-bond/crystal-bond.github.io/releases/download/v0.2.4/RowlandBench-0.2.4-macos-arm64.dmg';
 const RB_VIDEO = 'https://youtu.be/MmRnDn64GnQ';
 page('rowlandbench.html', 'RowlandBench · Crystal BOND', 'RowlandBench, a desktop program for the design and simulation of X-ray spectrometers based on bent-crystal analysers: ray tracing, Takagi–Taupin reflectivity, bending strain, shape errors and tolerances.', `
 ${pHead('RowlandBench', 'RowlandBench', 'A desktop program for the design and simulation of <span class="nw">X-ray</span> spectrometers based on bent-crystal analysers.', 'rb-response.jpg', 'Instrument response computed by RowlandBench for a spherically bent silicon analyser, with and without its shape error: 1113 meV wide in both cases',
@@ -531,15 +534,15 @@ ${RB_VIEWS.map(([f, w, h, tab, alt, t, c]) => `      <div class="view" id="view-
     <div class="just">
       <h2 class="h2 ruled">Implementation and availability</h2>
       <p>RowlandBench is written in Python, with a Qt interface (PySide6), plots in Matplotlib and a three-dimensional view in PyVista. Crystal data come from xraylib, the reflectivity of bent crystals from the Takagi–Taupin solver pyTTE, <span class="nw">X-ray</span> tube spectra from SpekPy. A Python API gives scripts the same calculations as the window, and the installed program runs them without opening it. Its results are compared with published measurements and calculations for strip-bent, diced and asymmetric spherically bent analysers.</p>
-      <p>The program is distributed as an installer for 64-bit Windows, under a free academic licence for universities and public research institutions. The article that describes it is in preparation.</p>
-      <p>The present version is ${RB_VERSION} (403 MB). The installer needs no administrator rights. On first start a 30-day trial licence begins; a permanent academic licence will be given with the next, more mature version, in the coming weeks. Reports of errors and comments are welcome.</p>
-      <p class="about-more actions"><a class="btn btn-fill" href="${RB_SETUP}">Download RowlandBench ${RB_VERSION} for Windows</a><a class="btn btn-line" href="${RB_MAIL}">Write to the author</a></p>
+      <p>The program is distributed as an installer for 64-bit Windows and as a disk image for macOS on Apple silicon, under a free academic licence for universities and public research institutions. The article that describes it is in preparation.</p>
+      <p>The present version is ${RB_VERSION} (Windows ${RB_SETUP_MB} MB, macOS ${RB_DMG_MB} MB). The Windows installer needs no administrator rights. The macOS disk image is not signed by Apple, so on first launch right-click RowlandBench and choose Open (on macOS 15 or later: System Settings &gt; Privacy &amp; Security &gt; Open Anyway). On first start a 30-day trial licence begins; a permanent academic licence will be given with the next, more mature version, in the coming weeks. Reports of errors and comments are welcome.</p>
+      <p class="about-more actions"><a class="btn btn-fill" href="${RB_SETUP}">Download RowlandBench ${RB_VERSION} for Windows</a><a class="btn btn-fill" href="${RB_DMG}">Download RowlandBench ${RB_VERSION} for macOS</a><a class="btn btn-line" href="${RB_MAIL}">Write to the author</a></p>
     </div>
     <dl class="factsheet" aria-label="RowlandBench data">
       <dt>Author</dt><dd>Andrea Mazzolari, University of Ferrara and INFN Ferrara</dd>
       <dt>Version</dt><dd>${RB_VERSION}</dd>
       <dt>Interfaces</dt><dd>desktop window, Python API for scripts</dd>
-      <dt>Platform</dt><dd>Windows, 64 bit</dd>
+      <dt>Platform</dt><dd>Windows, 64 bit; macOS 12 or later, Apple silicon</dd>
     </dl>
   </div>
 </section>`);
